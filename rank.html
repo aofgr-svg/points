@@ -66,15 +66,15 @@ h1{font-size:38px;font-weight:900;margin-top:8px;line-height:1.15}h1 em{font-sty
 
 <div class="status" id="status">排行榜更新中…</div>
 <div class="podium" id="podium"></div>
-<div class="legend" hidden><span><i class="mv up">▲</i> 名次上升</span><span><i class="mv down">▼</i> 名次下降</span><span><i class="mv new">NEW</i> 新上榜</span></div>
+<div class="legend"><span><i class="mv up">▲</i> 名次上升</span><span><i class="mv down">▼</i> 名次下降</span><span><i class="mv new">NEW</i> 新上榜</span></div>
 <div class="bstat" id="bstat"></div><div class="board" id="board"></div>
 <button class="replay" id="replay">↻ 重新播放更新動畫</button>
 <a class="cta" href="https://sherrychen1999.github.io/points/relay.html">我也要接棒挑戰 👉</a>
-<p class="note">・資料來源：活動貼文底下的完賽留言（11/4～12/21），同一人多次完賽取最佳一次。<br>・公斤數相同者並列同一名次，下一名次順延（例：3 人並列第 7 名，下一位為第 10 名）。<br>・只顯示第 1～10 名，同分並列者一起列出。<br>・未填公斤數、填 0 或體重增加者不列入排名。<br>・名次上升／下降標示將於下次更新起顯示。<br>・為保護隱私，名字部分遮蔽。</p>
+<p class="note">・資料來源：活動貼文底下的完賽留言（11/4～12/22），同一人多次完賽取最佳一次。<br>・公斤數相同者並列同一名次，下一名次順延（例：3 人並列第 7 名，下一位為第 10 名）。<br>・只顯示第 1～10 名，同分並列者一起列出。<br>・未填公斤數、填 0 或體重增加者不列入排名。<br>・名次升降與 NEW：與前一天的排行榜比較。<br>・為保護隱私，名字部分遮蔽。</p>
 </div>
 <script>
 {
-const D={"rows": [{"n": "W○○ L.", "kg": 1.65}, {"n": "C○○ C.", "kg": 1.5}, {"n": "A○○ Y.", "kg": 1.0}, {"n": "B○○ T.", "kg": 1.0}, {"n": "F○○ C.", "kg": 0.8}, {"n": "Min○○○", "kg": 0.8}, {"n": "簡○婷", "kg": 0.6}, {"n": "P○○ G.", "kg": 0.6}, {"n": "Y○○ C.", "kg": 0.6}, {"n": "R○○ C.", "kg": 0.5}, {"n": "J○○ L.", "kg": 0.5}, {"n": "Pep○○○", "kg": 0.5}, {"n": "H○○ Y.", "kg": 0.5}, {"n": "洪○鈞", "kg": 0.5}, {"n": "K○○ C.", "kg": 0.5}, {"n": "王○咪", "kg": 0.5}, {"n": "C○○ T.", "kg": 0.5}, {"n": "卓○愛", "kg": 0.4}, {"n": "M○○ L.", "kg": 0.3}, {"n": "江○", "kg": 0.3}, {"n": "Mag○○○", "kg": 0.3}, {"n": "J○○ K.", "kg": 0.25}, {"n": "黃○娃", "kg": 0.2}, {"n": "謝○良", "kg": 0.2}, {"n": "王○鳳", "kg": 0.2}, {"n": "May○○○", "kg": 0.2}, {"n": "Tal○○○", "kg": 0.2}, {"n": "HSH○○○", "kg": 0.2}, {"n": "T○○ C.", "kg": 0.1}, {"n": "莊○桑", "kg": 0.1}, {"n": "S○○ J.", "kg": 0.1}], "prev": ["W○○ L.", "C○○ C.", "A○○ Y.", "F○○ C.", "簡○婷", "P○○ G.", "Y○○ C.", "R○○ C.", "J○○ L.", "Pep○○○", "H○○ Y.", "洪○鈞", "K○○ C.", "王○咪", "C○○ T.", "卓○愛", "M○○ L.", "江○", "Mag○○○", "J○○ K.", "黃○娃", "謝○良", "王○鳳", "May○○○", "Tal○○○", "HSH○○○", "T○○ C.", "莊○桑", "S○○ J."], "new": ["B○○ T.", "Min○○○"], "finished": 35, "updated": "12/21 12:25"};const H=58;
+const D={"rows": [{"n": "W○○ L.", "kg": 1.65}, {"n": "C○○ C.", "kg": 1.5}, {"n": "A○○ Y.", "kg": 1.0}, {"n": "B○○ T.", "kg": 1.0}, {"n": "F○○ C.", "kg": 0.8}, {"n": "Min○○○", "kg": 0.8}, {"n": "簡○婷", "kg": 0.6}, {"n": "P○○ G.", "kg": 0.6}, {"n": "Y○○ C.", "kg": 0.6}, {"n": "R○○ C.", "kg": 0.5}, {"n": "J○○ L.", "kg": 0.5}, {"n": "Pep○○○", "kg": 0.5}, {"n": "H○○ Y.", "kg": 0.5}, {"n": "洪○鈞", "kg": 0.5}, {"n": "K○○ C.", "kg": 0.5}, {"n": "王○咪", "kg": 0.5}, {"n": "C○○ T.", "kg": 0.5}, {"n": "卓○愛", "kg": 0.4}, {"n": "M○○ L.", "kg": 0.3}, {"n": "江○", "kg": 0.3}, {"n": "Mag○○○", "kg": 0.3}, {"n": "J○○ K.", "kg": 0.25}, {"n": "黃○娃", "kg": 0.2}, {"n": "謝○良", "kg": 0.2}, {"n": "王○鳳", "kg": 0.2}, {"n": "May○○○", "kg": 0.2}, {"n": "Tal○○○", "kg": 0.2}, {"n": "HSH○○○", "kg": 0.2}, {"n": "T○○ C.", "kg": 0.1}, {"n": "莊○桑", "kg": 0.1}, {"n": "S○○ J.", "kg": 0.1}], "prev": ["W○○ L.", "C○○ C.", "A○○ Y.", "B○○ T.", "F○○ C.", "Min○○○", "簡○婷", "P○○ G.", "Y○○ C.", "R○○ C.", "J○○ L.", "Pep○○○", "H○○ Y.", "洪○鈞", "K○○ C.", "王○咪", "C○○ T.", "卓○愛", "M○○ L.", "江○", "Mag○○○", "J○○ K.", "黃○娃", "謝○良", "王○鳳", "May○○○", "Tal○○○", "HSH○○○", "T○○ C.", "莊○桑", "S○○ J."], "new": [], "finished": 35, "updated": "12/21 12:25"};const H=58;
 const rows=D.rows.map(r=>({...r}));let prevRank=null;
 rows.forEach((r,i)=>{r.rank=(i&&rows[i-1].kg===r.kg)?rows[i-1].rank:i+1});
 const cnt={};rows.forEach(r=>cnt[r.rank]=(cnt[r.rank]||0)+1);
@@ -88,7 +88,7 @@ prevList.forEach((r,i)=>{r.prank=(i&&prevList[i-1].kg===r.kg)?prevList[i-1].pran
 const ranks=[...new Set(rows.map(r=>r.rank))].slice(0,3);
 const TOP=10;const listRows=rows.filter(r=>!ranks.includes(r.rank)&&r.rank<=TOP);
 const board=document.getElementById('board');board.style.height=(listRows.length*H)+'px';
-const SHOW_MV=false;
+const SHOW_MV=true;
 function mvHTML(r){if(!SHOW_MV)return'<i class="mv" hidden></i>';if(newSet.has(r.n))return'<i class="mv new">NEW</i>';const d=r.prank-r.rank;if(!d)return'<i class="mv same">—</i>';return d>0?`<i class="mv up">▲${d}</i>`:`<i class="mv down">▼${-d}</i>`}
 function podium(){const p=document.getElementById('podium');p.innerHTML='';
  [[ranks[1],'p2'],[ranks[0],'p1'],[ranks[2],'p3']].forEach(([k,c],i)=>{const g=rows.filter(r=>r.rank===k);const el=document.createElement('div');el.className='pod '+c;
